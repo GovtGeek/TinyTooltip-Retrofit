@@ -400,7 +400,8 @@ function addon:GetUnitInfo(unit)
     local guildName, guildRank, guildIndex, guildRealm
     local role
 
-    if canaccesssecrets() then
+    --if canaccesssecrets() then
+    if canaccessvalue(unit) then
         pvpName = UnitPVPName(unit)
         gender = UnitSex(unit)
         level = UnitLevel(unit)
@@ -413,11 +414,13 @@ function addon:GetUnitInfo(unit)
         classif = UnitClassification(unit)
         role = UnitGroupRolesAssigned(unit)
 
-		t.statusAFK    = UnitIsAFK(unit) and AFK
-	    t.statusDND    = UnitIsDND(unit) and DND
-	    t.statusDC     = not UnitIsConnected(unit) and OFFLINE
+        if canaccessvalue(UnitIsAFK(unit)) then
+            t.statusAFK    = UnitIsAFK(unit) and AFK
+            t.statusDND    = UnitIsDND(unit) and DND
+            t.statusDC     = not UnitIsConnected(unit) and OFFLINE
+            t.isPlayer     = UnitIsPlayer(unit) and PLAYER
+        end
 	    t.creature     = UnitCreatureType(unit)
-	    t.isPlayer     = UnitIsPlayer(unit) and PLAYER
 	    t.moveSpeed    = self:GetUnitSpeed(unit)
 	end
 
