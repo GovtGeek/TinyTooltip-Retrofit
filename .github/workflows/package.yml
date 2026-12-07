@@ -75,7 +75,7 @@ jobs:
           chmod 666 /tmp/TinyTooltip/$ZIP_FILE_NAME
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: ${{ github.event.inputs.LOCAL_BUILD == 'false' }}
         with:
           name: ${{ needs.environment_variables.outputs.ZIP_FILE_NAME }}
