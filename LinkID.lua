@@ -83,7 +83,15 @@ end
 -- Spell
 hooksecurefunc(GameTooltip, "SetUnitAura", function(self, ...) ShowId(self, "Spell", (select(10,UnitAura(...)))) end)
 hooksecurefunc(GameTooltip, "SetUnitBuff", function(self, ...) ShowId(self, "Spell", (select(10,UnitBuff(...)))) end)
-hooksecurefunc(GameTooltip, "SetUnitDebuff", function(self, ...) ShowId(self, "Spell", (select(10,UnitDebuff(...)))) end)
+hooksecurefunc(GameTooltip, "SetUnitDebuff", function(self, ...)
+	if type(UnitDebuff) == "function" then
+		ShowId(self, "Spell", (select(10,UnitDebuff(...))))
+	else
+		local debuffInfo = C_UnitAuras.GetDebuffDataByIndex(...)
+		ShowId(self, "Spell", debuffInfo.spellID)
+	end
+end)
+
 if (GameTooltip.SetArtifactPowerByID) then
     hooksecurefunc(GameTooltip, "SetArtifactPowerByID", function(self, powerID)
         ShowId(self, "Power", powerID)
