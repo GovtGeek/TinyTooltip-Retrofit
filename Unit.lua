@@ -18,9 +18,7 @@ end
 local function SecureConcat(data, separator)
     local secureString = ""
     for _, v in pairs(data) do
-        if canaccessvalue(v) then
-            secureString = secureString .. separator .. v
-        end
+        if canaccessvalue(v) then secureString = secureString .. separator .. v end
     end
     return secureString
 end
