@@ -15,6 +15,16 @@ local function strip(text)
     return (text:gsub("%s+([|%x%s]+)<trim>", "%1"))
 end
 
+local function SecureConcat(data, separator)
+    local secureString = ""
+    for _, v in pairs(data) do
+        if canaccessvalue(v) then
+            secureString = secureString .. separator .. v
+        end
+    end
+    return secureString
+end
+
 local function ColorBorder(tip, config, raw)
     if (config.coloredBorder and addon.colorfunc[config.coloredBorder]) then
         local r, g, b = addon.colorfunc[config.coloredBorder](raw)
@@ -76,8 +86,9 @@ local function PlayerCharacter(tip, unit, config, raw)
     addon:HideLine(tip, "^"..FACTION_ALLIANCE)
     addon:HideLine(tip, "^"..FACTION_HORDE)
     addon:HideLine(tip, "^"..PVP)
-    for i, v in ipairs(data) do
-        addon:GetLine(tip,i):SetText(strip(table.concat(v, " ")))
+	for i, v in ipairs(data) do
+		addon:GetLine(tip,i):SetText(strip(SecureConcat(v, " ")))
+        --addon:GetLine(tip,i):SetText(strip(table.concat(v, " ")))
     end
     ColorBorder(tip, config, raw)
     ColorBackground(tip, config, raw)
@@ -94,7 +105,8 @@ local function NonPlayerCharacter(tip, unit, config, raw)
         local increase = 0
         for i, v in ipairs(data) do
             if (i == 1) then
-                addon:GetLine(tip,i):SetText(table.concat(v, " "))
+				addon:GetLine(tip,i):SetText(strip(SecureConcat(v, " ")))
+                --addon:GetLine(tip,i):SetText(table.concat(v, " "))
             end
             if (i == 2) then
                 if (config.elements.npcTitle.enable and titleLine) then
@@ -102,10 +114,12 @@ local function NonPlayerCharacter(tip, unit, config, raw)
                     increase = 1
                 end
                 i = i + increase
-                addon:GetLine(tip,i):SetText(table.concat(v, " "))
+                addon:GetLine(tip,i):SetText(strip(SecureConcat(v, " ")))
+				--addon:GetLine(tip,i):SetText(table.concat(v, " "))
             elseif ( i > 2) then
                 i = i + increase
-                addon:GetLine(tip,i):SetText(table.concat(v, " "))
+				addon:GetLine(tip,i):SetText(strip(SecureConcat(v, " ")))
+                --addon:GetLine(tip,i):SetText(table.concat(v, " "))
             end
         end
     end
