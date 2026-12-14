@@ -124,6 +124,10 @@ local function NonPlayerCharacter(tip, unit, config, raw)
     end
     addon:HideLine(tip, "^"..LEVEL)
     addon:HideLine(tip, "^"..PVP)
+
+    local raceInfo = UnitCreatureType(unit)
+    if raceInfo then addon:HideLine(tip, "^"..raceInfo) end
+
     ColorBorder(tip, config, raw)
     ColorBackground(tip, config, raw)
     GrayForDead(tip, config, unit)
