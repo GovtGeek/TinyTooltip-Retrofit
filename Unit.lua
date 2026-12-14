@@ -84,6 +84,7 @@ local function PlayerCharacter(tip, unit, config, raw)
     addon:HideLine(tip, "^"..FACTION_ALLIANCE)
     addon:HideLine(tip, "^"..FACTION_HORDE)
     addon:HideLine(tip, "^"..PVP)
+    addon:HideLine(tip, "^"..UnitClass(unit))
 	for i, v in ipairs(data) do
 		addon:GetLine(tip,i):SetText(strip(SecureConcat(v, " ")))
         --addon:GetLine(tip,i):SetText(strip(table.concat(v, " ")))
