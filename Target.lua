@@ -24,9 +24,11 @@ local function GetTargetString(unit)
         --local colorCode = select(4, GetClassColor(class))
         return format("%s|c%s%s|r", icon, colorCode, name)
     elseif UnitIsOtherPlayersPet(unit) then
-        return format("%s|cff%s<%s>|r", icon, addon:GetHexColor(GameTooltip_UnitColor(unit)), name)
+        --return format("%s|cff%s<%s>|r", icon, addon:GetHexColor(GameTooltip_UnitColor(unit)), name)
+        return format("%s|cff%s<%s>|r", icon, addon:GetHexColor(UnitSelectionColor(unit, true)), name)
     else
-        return format("%s|cff%s[%s]|r", icon, addon:GetHexColor(GameTooltip_UnitColor(unit)), name)
+        --return format("%s|cff%s[%s]|r", icon, addon:GetHexColor(GameTooltip_UnitColor(unit, true)), name)
+        return format("%s|cff%s[%s]|r", icon, addon:GetHexColor(UnitSelectionColor(unit, true)), name)
     end
 end
 
